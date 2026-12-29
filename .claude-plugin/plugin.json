@@ -1,0 +1,34 @@
+{
+  "name": "data-analyst-agent",
+  "description": "An AI data analyst that answers questions with numbers. Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary. A script refuses any query that could change data. Use when you need SQL, metrics, KPI numbers, a funnel, a retention cohort, a reconciliation or a breakdown of why a number fell.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/data-analyst-agent",
+  "repository": "https://github.com/bhaweshtibrewal/data-analyst-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "analytics",
+    "agent skill",
+    "xtarvrse",
+    "data analysis",
+    "data analyst",
+    "sql",
+    "reporting",
+    "anomaly detection",
+    "data quality",
+    "reconciliation",
+    "business intelligence",
+    "metrics",
+    "ai agent",
+    "ai agents",
+    "agent skills",
+    "claude code",
+    "claude code skill",
+    "claude code plugin",
+    "claude skills",
+    "agents md",
+    "open source"
+  ]
+}
