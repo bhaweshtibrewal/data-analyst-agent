@@ -1,6 +1,6 @@
 {
   "description": "Data Analyst Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/data-analyst-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/",
   "topics": [
     "data-analysis",
     "data-analyst",
