@@ -126,27 +126,27 @@
 <line x1="1058.2" y1="426.5" x2="1215.3" y2="483.5" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="972.9" y1="96.2" x2="934.3" y2="57.6" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="972.9" y1="96.2" x2="867.2" y2="78.3" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1029.9" cy="429.4" r="20" fill="url(#halo)"/>
+<circle cx="1029.9" cy="429.4" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="1029.9" cy="429.4" r="4.2" fill="#B39CFF"/>
-<circle cx="1029.9" cy="429.4" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="934.3" cy="57.6" r="20" fill="url(#halo)"/>
+<circle cx="1029.9" cy="429.4" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="934.3" cy="57.6" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="934.3" cy="57.6" r="4.2" fill="#B39CFF"/>
-<circle cx="934.3" cy="57.6" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="769.9" cy="551.0" r="20" fill="url(#halo)"/>
+<circle cx="934.3" cy="57.6" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="769.9" cy="551.0" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="769.9" cy="551.0" r="4.2" fill="#B39CFF"/>
-<circle cx="769.9" cy="551.0" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="867.2" cy="78.3" r="20" fill="url(#halo)"/>
+<circle cx="769.9" cy="551.0" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="867.2" cy="78.3" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="867.2" cy="78.3" r="4.2" fill="#B39CFF"/>
-<circle cx="867.2" cy="78.3" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="1215.3" cy="483.5" r="20" fill="url(#halo)"/>
+<circle cx="867.2" cy="78.3" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="1215.3" cy="483.5" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="1215.3" cy="483.5" r="4.2" fill="#B39CFF"/>
-<circle cx="1215.3" cy="483.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="1058.2" cy="426.5" r="20" fill="url(#halo)"/>
+<circle cx="1215.3" cy="483.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="1058.2" cy="426.5" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="1058.2" cy="426.5" r="4.2" fill="#B39CFF"/>
-<circle cx="1058.2" cy="426.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="972.9" cy="96.2" r="20" fill="url(#halo)"/>
+<circle cx="1058.2" cy="426.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="972.9" cy="96.2" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="972.9" cy="96.2" r="4.2" fill="#B39CFF"/>
-<circle cx="972.9" cy="96.2" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
+<circle cx="972.9" cy="96.2" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
 <circle cx="797.9" cy="262.4" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="556.0" cy="219.0" r="0.9" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1007.7" cy="587.4" r="0.7" fill="#7C776E" fill-opacity=".5"/>
@@ -209,9 +209,9 @@
 <circle cx="1034.0" cy="324.9" r="0.6" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="287" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="413" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#B39CFF"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  PRODUCT</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  PRODUCT</text>
 <text x="69" y="302" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="71" font-weight="700" letter-spacing="-2.1" fill="#F6F3EC">Data Analyst Agent</text>
 <text x="72" y="357" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Numbers to their definitions with read-only SQL</text>
 <rect x="72.5" y="516.5" width="670" height="52" rx="26" fill="#15151A" stroke="#2A2A31"/>
