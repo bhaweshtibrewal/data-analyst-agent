@@ -20,7 +20,7 @@ Run on the read replica inside a read-only transaction with a 30 second timeout.
 ## Report (short)
 
 ```
-Excluded: 14 accounts per the exclusions list (2026-05-02) · Period: 2026-05-04 to 2026-05-10
+Excluded: 14 accounts per the exclusions list (2026-05-06) · Period: 2026-05-04 to 2026-05-10
 
 | Metric | This week | Last week | Observed or derived | Source |
 | New accounts | 380 | 322 | observed | sql/activation.out.txt |
@@ -38,8 +38,8 @@ with activation of 22 percent (28/125). Paid search accounts for about 4 of the 
 
 ## What moved since the last version
 
-Last week's activation was first reported as 47 percent. Two test accounts were added to the exclusions list on
-2026-05-02 and last week was re-run: 46 percent.
+Last week's activation was first reported as 47 percent. Five test accounts, all activated, were added to the
+exclusions list on 2026-05-06 and last week was re-run: from 153/327 to 148/322, 46 percent.
 
 ## Reconciliation
 
