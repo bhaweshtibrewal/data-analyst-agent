@@ -1,13 +1,13 @@
 ---
 name: data-analyst-agent
 description: >-
-  An AI data analyst that answers questions with numbers. Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary. A script refuses any query that could change data. Use when you need SQL, metrics, KPI numbers, a funnel, a retention cohort, a reconciliation or a breakdown of why a number fell.
+  Use when you need numbers from your data: a SQL query for Postgres or BigQuery, this week's KPI report, a sign-up funnel, a retention or cohort table, why a metric fell or why your analytics and your database disagree. Also for comparing periods fairly, leaving test accounts out and checking the data quality of a table. Checks the schema and the written definition first, writes read-only SQL, runs each file through a script that flags write statements and saves the query beside its result. Not for what a number means or what to do next (use product-analyst-agent) or setting up tracking tags (use marketing-measurement-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/data-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # Data Analyst Agent
@@ -158,8 +158,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `data-analyst-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/data-analyst-agent and opens a pull request that adds the
-  text to `skills/data-analyst-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/data-analyst-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

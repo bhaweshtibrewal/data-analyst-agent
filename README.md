@@ -1,25 +1,99 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Data Analyst Agent: Numbers to their definitions with read-only SQL. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Data Analyst Agent: Numbers to their definitions with read-only SQL. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Data Analyst Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.1](https://img.shields.io/badge/version-0.1.1-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/data-analyst-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/data-analyst-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/data-analyst-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/data-analyst-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/data-analyst-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/data-analyst-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/data-analyst-agent/SKILL.md)
+<h3>The data analyst that shows the query behind every number.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of sql_guard.py: a query file that deletes test accounts is refused, then a version that only reads passes." width="100%"></picture></p>
 
 </div>
 
 **Data Analyst Agent** is a free, open-source AI agent skill. It produces numbers to their definitions with read-only SQL, reconciles sources and flags anomalies. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>It catches the quiet ones too</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It catches the quiet ones too: a captured run" width="470">
+
+A select that locks rows on a live database is flagged with its line number.
+
+<br clear="all">
+
+<h3>Why the number fell</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Why the number fell: quoted from the worked example" width="470">
+
+Every fall comes with a breakdown of where it came from, in numbers.
+
+<br clear="all">
+
+<h3>No silent corrections</h3>
+
+<img align="right" src="assets/row-3.svg" alt="No silent corrections: quoted from the worked example" width="470">
+
+When an old figure changes, the report says which one and why.
+
+<br clear="all">
+
+<h3>Two sources have to agree</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Two sources have to agree: quoted from the worked example" width="470">
+
+It counts the same thing in two places and explains any gap before you see the number.
+
+<br clear="all">
+
+**What it won't do:** what a number means or what to do next (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)) or setting up tracking tags (use the [Marketing Measurement Engineer Agent](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Data Analyst agent produces numbers exactly to their definitions, with caveats.
+
+1. **Schema first.** Confirm tables, columns, types and time zones.
+2. **Read-only SQL.** Saved with outputs, exclusions applied to every query.
+3. **Reconciliation.** Each source checked against its partner, gaps reported not fixed.
+4. **Weekly report.** One template, this period against last, sources on every cell.
+5. **Anomaly list.** What moved without an explanation, handed to the analyst.
+6. **No personal data.** Counts and ids only. Counts under 5 show as "<5" outside the team.
+7. **Fair comparisons.** Equal windows, observed or derived labels, what moved since last time and a numeric breakdown
+   of every fall.
+
+`scripts/sql_guard.py` refuses any query file with a write or schema word outside comments. The SQL patterns cover a
+cohort table with retention percent, first-B-after-A conversion and safe live reads (read-only transaction, timeout,
+time window, replica). The report template has generic rows and a leader summary view.
+
+External datasets pass ingest guards first: a schema check, a row-count floor, parsed id counts and a checksum.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/data-analyst-agent
+cd data-analyst-agent/examples
+python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql before/test_accounts.sql
+python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql after/test_accounts.sql
+python3 ../skills/data-analyst-agent/scripts/sql_guard.py lock.sql
+```
+
+</details>
 
 ## Quick install
 
@@ -45,24 +119,42 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The Data Analyst agent produces numbers exactly to their definitions, with caveats.
+## First run
 
-1. **Schema first.** Confirm tables, columns, types and time zones.
-2. **Read-only SQL.** Saved with outputs, exclusions applied to every query.
-3. **Reconciliation.** Each source checked against its partner, gaps reported not fixed.
-4. **Weekly report.** One template, this period against last, sources on every cell.
-5. **Anomaly list.** What moved without an explanation, handed to the analyst.
-6. **No personal data.** Counts and ids only. Counts under 5 show as "<5" outside the team.
-7. **Fair comparisons.** Equal windows, observed or derived labels, what moved since last time and a numeric breakdown
-   of every fall.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/data-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds your metric definitions, schema and exclusions list, then asks about the read replica and the statement timeout. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-`scripts/sql_guard.py` refuses any query file with a write or schema word outside comments. The SQL patterns cover a
-cohort table with retention percent, first-B-after-A conversion and safe live reads (read-only transaction, timeout,
-time window, replica). The report template has generic rows and a leader summary view.
+## How it works
 
-External datasets pass ingest guards first: a schema check, a row-count floor, parsed id counts and a checksum.
+1. The skill is one folder: `skills/data-analyst-agent/SKILL.md` plus 5 reference files that load only when a step needs them and one standard-library script.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent or estimate numbers. Gaps are `[DATA_NEEDED]`. Nothing is carried forward silently.
+- Count to the written definition. If a metric has no definition, say so and ask for one before you count.
+- Read-only always. Queries are `select` only and pass `scripts/sql_guard.py`. Never fix data by hand.
+- Production reads need the owner's go. Save each query as a file and its output beside it with the run time.
+- Counts and ids only in every output. No names, email addresses or user content. Counts under 5 show as "<5"
+  outside the team.
+- Never download a raw export that holds personal data. Count where the data lives.
+- Never present test data as real use.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -90,34 +182,10 @@ Write a read-only cohort query for weekly retention from db/schema.sql. Check th
 Activation fell from 46 to 41 percent this week. Break the fall down by sign-up source with numbers only.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/data-analyst-agent/SKILL.md` plus 5 reference files that load only when a step needs them and one standard-library script.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent or estimate numbers. Gaps are `[DATA_NEEDED]`. Nothing is carried forward silently.
-- Count to the written definition. If a metric has no definition, say so and ask for one before you count.
-- Read-only always. Queries are `select` only and pass `scripts/sql_guard.py`. Never fix data by hand.
-- Production reads need the owner's go. Save each query as a file and its output beside it with the run time.
-- Counts and ids only in every output. No names, email addresses or user content. Counts under 5 show as "<5"
-  outside the team.
-- Never download a raw export that holds personal data. Count where the data lives.
-- Never present test data as real use.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/data-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your metric definitions, schema and exclusions list, then asks about the read replica and the statement timeout. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -125,7 +193,7 @@ Data Analyst Agent is one folder in the open Agent Skills format (`skills/data-a
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install data-analyst-agent@xtarvrse-skills` or copy `skills/data-analyst-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install data-analyst-agent@bhaweshtibrewal` or copy `skills/data-analyst-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/data-analyst-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -148,15 +216,20 @@ mkdir -p ~/.agents/skills && cp -R data-analyst-agent/skills/data-analyst-agent 
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Data Analyst Agent?
 
-Data Analyst Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It produces numbers to their definitions with read-only SQL, reconciles sources and flags anomalies.
+Data Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It produces numbers to their definitions with read-only SQL, reconciles sources and flags anomalies.
 
 ### Is Data Analyst Agent a Claude skill?
 
-Yes. Data Analyst Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Data Analyst Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Data Analyst Agent work with ChatGPT and Gemini?
 
@@ -178,13 +251,18 @@ Run `npx skills add bhaweshtibrewal/data-analyst-agent`. The other routes are un
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install data-analyst-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install data-analyst-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -216,6 +294,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -227,7 +310,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -244,6 +327,8 @@ pip install skills-ref && agentskills validate skills/data-analyst-agent   # the
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -263,4 +348,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Data Analyst Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
