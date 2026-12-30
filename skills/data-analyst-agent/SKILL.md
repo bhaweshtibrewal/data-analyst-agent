@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/data-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Data Analyst Agent
@@ -172,5 +172,7 @@ paths or secrets.
 - `references/comparing-periods.md`: normalise, label, reproduce, list what moved, break down falls.
 - `references/worked-example.md`: one invented week from definitions to hand-off.
 - `scripts/sql_guard.py`: refuses a query file that could change data.
+  It does not see what a function, a view or your database's settings do. Always connect with a read-only role.
+  It does not check that a query is right, only that its text holds no write.
 
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/data-analyst-agent. Apache-2.0. See NOTICE.

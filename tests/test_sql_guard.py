@@ -69,3 +69,49 @@ def test_cli_exit_codes():
     assert g.main([str(good)]) == 0
     assert g.main([str(good), str(bad)]) == 1
     assert g.main([]) == 2
+
+
+# --- hard inputs that used to pass as read-only ------------------------------------------------------------
+def cli(*files):
+    import contextlib, io
+    d, out, names = pathlib.Path(tempfile.mkdtemp()), io.StringIO(), []
+    for i, data in enumerate(files):
+        names.append(str(d / f"{i}.sql"))
+        if data is not None:
+            pathlib.Path(names[-1]).write_bytes(data)
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        code = g.main(names)
+    return code, out.getvalue()
+
+
+def test_a_backslash_command_fails():
+    for bad in ("select 'drop table '||tablename from pg_tables \\gexec", "\\! rm x", "select 1;\n\\i other.sql"):
+        assert any("backslash command" in p for p in g.check(bad)), bad
+    assert g.check("select '\\d' as x;") == []
+
+
+def test_dashes_with_no_space_are_code_in_mysql():
+    for bad in ("select 1--1; drop table users", "select 1--1 into outfile 'x'", "select 1--' \n ' ; delete from t; -- '"):
+        assert g.check(bad), bad
+    for good in ("select 1 -- drop it; it's old", "select 1 --note\n", "-----\nselect 1", "--\nselect 1"):
+        assert g.check(good) == [], good
+
+
+def test_comment_and_name_styles_that_can_hide_a_write():
+    for bad in ("select 1 # it's\n; delete from t; -- '", "/* /* */ ' */ ; delete from t; -- '\nselect 1", "select [a'] from t; delete from t; -- '"):
+        assert g.check(bad), bad
+    for good in ("select data #> '{a}', data #>> '{a,b}' from t", "select array['a', 'b'], arr[1] from t", "select 1 # note"):
+        assert g.check(good) == [], good
+
+
+def test_files_that_cannot_be_read_do_not_hide_the_others():
+    code, out = cli("select 'caf\u00e9'".encode("latin-1"), b"delete from t;", None)
+    assert code == 2 and out.count("error:") == 2 and "'delete' is not allowed" in out, out
+
+
+def test_a_byte_order_mark_is_ignored_and_an_empty_file_is_not_read_only():
+    for enc in ("utf-8-sig", "utf-16"):
+        assert cli("select 1;".encode(enc))[0] == 0
+    for empty in (b"", b"-- only a note\n", b" ;\n"):
+        code, out = cli(empty)
+        assert code == 2 and "read-only" not in out, out

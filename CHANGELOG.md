@@ -2,6 +2,15 @@
 
 All notable changes to Data Analyst are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- Fixed: a psql command such as `\gexec`, `\copy` or `\!` passed as read-only, although psql can run every line of the result. A backslash command fails now.
+- Fixed: `select 1--1; drop table users` passed, but MySQL needs a space after `--` and runs the drop. Text after `--` with no space now fails when it holds a quote, a semicolon or a write word. Write `-- like this`.
+- Fixed: a quote inside a MySQL `#` comment, a comment inside a comment or a `[name]` with a quote could hide a write. Such a file fails now.
+- Fixed: an empty file, or one with only comments, was called read-only. It is an error now (exit 2).
+- Fixed: a file saved in Latin-1 crashed the script, and one that starts with a byte order mark was refused. One unreadable file no longer stops the check of the others.
+- `SKILL.md` and the README now say what the script does not see.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
