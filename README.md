@@ -23,26 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Did it really fall, and where?</h3>
-
-One CSV, two periods. Part of a captured run of `why_it_moved.py` on an invented file with 40 sign-ups a week. One week says
-nothing, four weeks do:
-
-```text
-$ python3 why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 --days 28
-1. IS THE DATA WHOLE? No. Look at this before you believe any number below:
-  Wed 2026-12-09: 0 rows, usually about 7 on that weekday
-
-3. HOW MANY OF THEM ACTIVATED ON: 76 of 169 (45%) -> 46 of 139 (33%). MOVED.
-  The real change is somewhere between -22 and -1 points.
-
-  by device               before         now   points   = mix  + rate
-    phone               30 of 64     7 of 59    -14.5    -0.4   -14.1
-    computer           46 of 105    39 of 80     +2.6    -0.3    +3.0
-```
-
-"CANNOT TELL" is one of the answers, with the number of rows that would settle it.
-
 <h3>It catches the quiet ones too</h3>
 
 <img align="right" src="assets/row-1.svg" alt="It catches the quiet ones too: a captured run" width="470">
