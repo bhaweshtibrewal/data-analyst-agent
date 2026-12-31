@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,9 +19,29 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Data Analyst Agent** is a free, open-source AI agent skill. It produces numbers to their definitions with read-only SQL, reconciles sources and flags anomalies. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Data Analyst Agent** is a free, open-source AI agent skill. It says if a number really moved or if it is chance, finds the group it sits in, writes read-only SQL and compares sources that disagree. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Did it really fall, and where?</h3>
+
+One CSV, two periods. Part of a captured run of `why_it_moved.py` on an invented file with 40 sign-ups a week. One week says
+nothing, four weeks do:
+
+```text
+$ python3 why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 --days 28
+1. IS THE DATA WHOLE? No. Look at this before you believe any number below:
+  Wed 2026-12-09: 0 rows, usually about 7 on that weekday
+
+3. HOW MANY OF THEM ACTIVATED ON: 76 of 169 (45%) -> 46 of 139 (33%). MOVED.
+  The real change is somewhere between -22 and -1 points.
+
+  by device               before         now   points   = mix  + rate
+    phone               30 of 64     7 of 59    -14.5    -0.4   -14.1
+    computer           46 of 105    39 of 80     +2.6    -0.3    +3.0
+```
+
+"CANNOT TELL" is one of the answers, with the number of rows that would settle it.
 
 <h3>It catches the quiet ones too</h3>
 
@@ -55,13 +75,14 @@ It counts the same thing in two places and explains any gap before you see the n
 
 <br clear="all">
 
-**What it won't do:** what a number means or what to do next (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)) or setting up tracking tags (use the [Marketing Measurement Engineer Agent](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent)).
+**What it won't do:** what to build next (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)) or setting up tracking tags (use the [Marketing Measurement Engineer Agent](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Data Analyst agent produces numbers exactly to their definitions, with caveats.
+The Data Analyst agent says if a number moved, where it moved and if you can trust the data.
 
+0. **Real or chance.** Two periods from one CSV, with holes named first and the move split by group (`scripts/why_it_moved.py`).
 1. **Schema first.** Confirm tables, columns, types and time zones.
 2. **Read-only SQL.** Saved with outputs, exclusions applied to every query.
 3. **Reconciliation.** Each source checked against its partner, gaps reported not fixed.
@@ -88,6 +109,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/data-analyst-agent
 cd data-analyst-agent/examples
+python3 ../skills/data-analyst-agent/scripts/why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 --days 28
 python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql before/test_accounts.sql
 python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql after/test_accounts.sql
 python3 ../skills/data-analyst-agent/scripts/sql_guard.py lock.sql
@@ -95,7 +117,10 @@ python3 ../skills/data-analyst-agent/scripts/sql_guard.py lock.sql
 
 </details>
 
-## What the script does not see
+## What the scripts do not see
+
+`why_it_moved.py`: It does not see why people did something, rows your tool never recorded or if your definition is a good one.
+It compares two periods. It does not forecast.
 
 `sql_guard.py`: It does not see what a function, a view or your database's settings do. Always connect with a read-only role.
 It does not check that a query is right, only that its text holds no write.
@@ -129,10 +154,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/data-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your metric definitions, schema and exclusions list, then asks about the read replica and the statement timeout. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. It asks for one file and what counts as done. After the first result it can save your answers
+in `.crew/data-analyst-agent.md`, next to `.crew/profile.md` (shared by every crew member), when you agree. Say "reconfigure" later to
+change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -145,16 +169,12 @@ variable names.
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent or estimate numbers. Gaps are `[DATA_NEEDED]`. Nothing is carried forward silently.
-- Count to the written definition. If a metric has no definition, say so and ask for one before you count.
-- Read-only always. Queries are `select` only and pass `scripts/sql_guard.py`. Never fix data by hand.
-- Production reads need the owner's go. Save each query as a file and its output beside it with the run time.
-- Counts and ids only in every output. No names, email addresses or user content. Counts under 5 show as "<5"
-  outside the team.
-- Never download a raw export that holds personal data. Count where the data lives.
-- Never present test data as real use.
+- Never invent or estimate a number. A gap is `[DATA_NEEDED]`.
+- Read-only always. Never correct data by hand.
+- Counts and ids only. No names, emails or user content in a file or a chat. Counts under 5 become "<5" outside the team.
+- Test data is never shown as real use.
+- After a change is not because of a change. Write "after the release", never "due to the release".
+- Every number carries its source, period and the time it was read. Short, plain sentences.
 
 </details>
 
@@ -230,7 +250,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Data Analyst Agent?
 
-Data Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It produces numbers to their definitions with read-only SQL, reconciles sources and flags anomalies.
+Data Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It says if a number really moved or if it is chance, finds the group it sits in, writes read-only SQL and compares sources that disagree.
 
 ### Is Data Analyst Agent a Claude skill?
 

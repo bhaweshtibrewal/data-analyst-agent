@@ -2,6 +2,14 @@
 
 All notable changes to Data Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/why_it_moved.py` reads one CSV and compares two periods. It names empty days and double ids first, says MOVED or CANNOT TELL with the range and how many rows would settle it, leaves out people who had no time yet and splits the move by group into mix and rate.
+- New: `references/first-look.md` has the query that makes the file, how to read the answer and four common mistakes.
+- Changed: the agent now says if a move is real and where it sits. Before, it handed every question about meaning to another agent.
+- Changed: a founder with 40 sign-ups a week and one export is the default. `SKILL.md` is shorter. The rules for a larger team's reports moved to the references.
+- The worked example starts with a week that says nothing and a longer look that finds the fault. The weekly report follows.
+
 ## v0.4.1
 
 - Fixed: a psql command such as `\gexec`, `\copy` or `\!` passed as read-only, although psql can run every line of the result. A backslash command fails now.
