@@ -1,7 +1,7 @@
 {
   "name": "data-analyst-agent",
   "description": "Use when a number moved or needs counting: did sign-ups, activation or this KPI really fall or is it chance, which segment it comes from, this week's product numbers, a read-only SQL query for a funnel, retention or cohort table, how many accounts did something last month, job costs, a data quality check or two sources that show different counts. Reads one CSV export or a database, checks if the data is whole, says MOVED or CANNOT TELL with the range and splits a fall by segment. Refuses SQL files with writes. Not for what to build next (use product-analyst-agent) or tracking tags and attribution (use marketing-measurement-engineer-agent).",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

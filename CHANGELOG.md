@@ -2,6 +2,12 @@
 
 All notable changes to Data Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Data Analyst: know when a number really means something". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/why_it_moved.py` reads one CSV and compares two periods. It names empty days and double ids first, says MOVED or CANNOT TELL with the range and how many rows would settle it, leaves out people who had no time yet and splits the move by group into mix and rate.
