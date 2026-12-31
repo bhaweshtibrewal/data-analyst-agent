@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Data Analyst Agent: Numbers to their definitions with read-only SQL. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Data Analyst Agent: See if a number really moved, where it moved and if you can trust the data. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Data Analyst Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>The data analyst that shows the query behind every number.</h3>
+<h3>See if a number really moved, where it moved and if you can trust the data.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of sql_guard.py: a query file that deletes test accounts is refused, then a version that only reads passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of why_it_moved.py on invented sign-ups: one day has no data, activation moved from 45 to 33 percent and the fall sits with people on a phone." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>It catches the quiet ones too</h3>
+<h3>Cannot tell is an answer</h3>
 
-<img align="right" src="assets/row-1.svg" alt="It catches the quiet ones too: a captured run" width="470">
+<img align="right" src="assets/row-1.svg" alt="Cannot tell is an answer: a captured run" width="470">
 
-A select that locks rows on a live database is flagged with its line number.
+One week of a small product often says nothing, and it tells you so.
 
 <br clear="all">
 
-<h3>Why the number fell</h3>
+<h3>Only queries that read get through</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Why the number fell: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Only queries that read get through: a captured run" width="470">
 
-Every fall comes with a breakdown of where it came from, in numbers.
+A select that locks rows on a live database is flagged with its line number.
 
 <br clear="all">
 
@@ -55,7 +55,7 @@ It counts the same thing in two places and explains any gap before you see the n
 
 <br clear="all">
 
-**What it won't do:** what to build next (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)) or setting up tracking tags (use the [Marketing Measurement Engineer Agent](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent)).
+**What it won't do:** what to build next (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)) or tracking tags and attribution (use the [Marketing Measurement Engineer Agent](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -89,21 +89,12 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/data-analyst-agent
 cd data-analyst-agent/examples
-python3 ../skills/data-analyst-agent/scripts/why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 --days 28
-python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql before/test_accounts.sql
-python3 ../skills/data-analyst-agent/scripts/sql_guard.py activation.sql after/test_accounts.sql
+python3 ../skills/data-analyst-agent/scripts/why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 --days 28 | sed -n "4,5p;7,8p;9,15p"
+python3 ../skills/data-analyst-agent/scripts/why_it_moved.py signups.csv --date signed_up --done activated_on --within 7 --id id --asof 2026-12-27 | grep ^3
 python3 ../skills/data-analyst-agent/scripts/sql_guard.py lock.sql
 ```
 
 </details>
-
-## What the scripts do not see
-
-`why_it_moved.py`: It does not see why people did something, rows your tool never recorded or if your definition is a good one.
-It compares two periods. It does not forecast.
-
-`sql_guard.py`: It does not see what a function, a view or your database's settings do. Always connect with a read-only role.
-It does not check that a query is right, only that its text holds no write.
 
 ## Quick install
 
@@ -332,6 +323,19 @@ pip install skills-ref && agentskills validate skills/data-analyst-agent   # the
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the scripts do not see
+
+`why_it_moved.py`: It does not see why people did something, rows your tool never recorded or if your definition is a good one.
+It compares two periods. It does not forecast.
+
+`sql_guard.py`: It does not see what a function, a view or your database's settings do. Always connect with a read-only role.
+It does not check that a query is right, only that its text holds no write.
 
 </details>
 
