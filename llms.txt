@@ -1,6 +1,6 @@
 # Data Analyst Agent
 
-> Data Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI. Free under Apache-2.0.
+> Data Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See if a number really moved, where it moved and if you can trust the data. Reads one CSV export or a database, checks if the data is whole, says MOVED or CANNOT TELL with the range and splits a fall by segment. Refuses SQL files with writes. Free under Apache-2.0.
 
 Data Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/data-analyst-agent. Apache-2.0. See NOTICE.
