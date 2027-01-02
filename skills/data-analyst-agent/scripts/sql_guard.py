@@ -20,6 +20,9 @@ import sys
 FORBIDDEN = ("insert", "update", "delete", "merge", "upsert", "drop", "alter", "create", "truncate", "grant",
              "revoke", "copy", "call", "do", "vacuum", "reindex", "into")
 WORD = re.compile(r"\b(" + "|".join(FORBIDDEN) + r")\b", re.I)
+# SQL Server needs no semicolon before exec: a line that starts with it runs a procedure. Not a column with that name
+EXEC = re.compile(r"[ \t]*(exec|execute)(?:[ \t]*\(|[ \t]+(?!(?:as|from|is|and|or|in|not|like|between|asc|desc)\b)[\w\[@])", re.I)
+DOLLAR = re.compile(r"\$(?:[^\W\d]\w*)?\$")  # Postgres: $$ or $name$ opens a text
 
 
 QUERY = re.compile(r"(select|with|values|show|explain|describe|desc)\b", re.I)
@@ -38,7 +41,8 @@ def read_text(path):
 
 def odd_quotes(text):
     """True when the text opens a quote or a comment that it does not close."""
-    return any(text.count(q) % 2 for q in "'\"`") or text.count("/*") > text.count("*/") or "$$" in text
+    still_open = "/*" in text and text.find("*/", text.rfind("/*") + 2) < 0
+    return any(text.count(q) % 2 for q in "'\"`") or text.count("/*") > text.count("*/") or still_open or "$$" in text
 
 
 def strip(sql: str, doubts=None) -> str:
@@ -59,6 +63,8 @@ def strip(sql: str, doubts=None) -> str:
             rest = sql[i + 2:j]
             if rest[:1].strip() and (re.search(r"[;'\"`]|/\*", rest) or WORD.search(rest)):
                 doubt(i, "MySQL reads '--' with no space after it as code, not as a comment")
+            if "\r" in rest.rstrip("\r"):
+                doubt(i, "a line ends with a bare carriage return, which ends the comment in some databases and not in others")
             out.append(" " * (j - i)); i = j
         elif two == "/*":
             j = sql.find("*/", i + 2)
@@ -85,8 +91,8 @@ def strip(sql: str, doubts=None) -> str:
                 doubt(i, "a quote is never closed")
             j = min(j + 1, n)
             out.append(re.sub(r"[^\n]", " ", sql[i:j])); i = j
-        elif sql[i] == "$" and re.match(r"\$[A-Za-z_]*\$", sql[i:]):
-            tag = re.match(r"\$[A-Za-z_]*\$", sql[i:]).group(0)
+        elif sql[i] == "$" and not re.match(r"[\w$]", sql[i - 1:i]) and DOLLAR.match(sql, i):
+            tag = DOLLAR.match(sql, i).group(0)
             j = sql.find(tag, i + len(tag))
             if j < 0:
                 doubt(i, "a quote is never closed")
@@ -109,9 +115,10 @@ def check(sql: str):
     text = strip(sql, doubts)
     for no, why in doubts:
         found.append((no, f"line {no}: cannot be checked, {why}"))
-    for no, line in enumerate(text.splitlines(), 1):
+    for no, line in enumerate(text.split("\n"), 1):
         for m in WORD.finditer(line):
             found.append((no, f"line {no}: '{m.group(1).lower()}' is not allowed in a read-only query"))
+    starts = set()
     at = 0
     for part in text.split(";"):
         body = part.lstrip(" \t\r\n(")
@@ -120,9 +127,13 @@ def check(sql: str):
         if not body.strip() or QUERY.match(body) or WRAPPER.match(body.strip()):
             continue
         no = text.count("\n", 0, start) + 1
+        starts.add(no)
         if not any(line == no for line, _ in found):
             word = re.match(r"\S+", body).group(0).lower()[:30]
             found.append((no, f"line {no}: a statement that starts with '{word}' is not a read-only query"))
+    for no, line in enumerate(text.split("\n"), 1):
+        if no not in starts and EXEC.match(line):
+            found.append((no, f"line {no}: '{EXEC.match(line).group(1).lower()}' is not allowed in a read-only query"))
     return [message for _, message in sorted(found, key=lambda f: f[0])]
 
 

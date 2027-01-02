@@ -125,3 +125,32 @@ def test_example_week_and_four_weeks():
         with contextlib.redirect_stdout(out):
             code = w.main(base + extra)
         assert code == 1 and want in out.getvalue(), out.getvalue()
+
+
+# --- rows lost without a word, found on 2 Jan 2027 ----------------------------------------------------------
+def fortnight(skip=(), weeks=2, many=8):
+    return [(f"2026-12-{d:02d}", many, many // 2, "a") for d in range(1, 7 * weeks + 1) if d not in skip]
+
+
+def test_a_quote_that_never_closes_is_not_read_in_part():
+    lines = rows(fortnight(weeks=3)).splitlines()
+    lines[150] = lines[150][:-1] + '"6 inch'
+    code, out = run("\n".join(lines) + "\n", "--done", "ok", "--asof", "2026-12-14")
+    assert code == 2 and "line 151" in out and "never closed" in out, out
+    code, out = run('id,day,ok\n1,2026-12-01,"' + "x\n" * 90000)
+    assert code == 2 and "why_it_moved:" in out, out
+    assert run(rows(TWO).replace(",a\n", ',"a\nb"\n'), "--done", "ok")[0] == 0
+
+
+def test_a_row_with_a_comma_too_many_is_named():
+    data = rows(fortnight()) + "900,2026-12-14,yes,Acme, Inc\n"
+    code, out = run(data, "--done", "ok")
+    assert code == 1 and "1 rows have more cells than the header" in out and "56 rows from 2026-12-08" in out, out
+    assert run(rows(fortnight()).replace(",a\n", ",a,,\n"), "--done", "ok")[0] == 0
+
+
+def test_an_empty_day_in_a_short_file_is_not_called_whole():
+    code, out = run(rows(fortnight(skip=(10,))), "--done", "ok")
+    assert code == 1 and "No empty day" not in out and "Thu 2026-12-10: 0 rows" in out, out
+    code, out = run(rows(fortnight(skip=(5, 6, 12, 13))), "--done", "ok")
+    assert code == 0 and "No empty day" in out, out

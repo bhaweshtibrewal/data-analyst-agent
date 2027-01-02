@@ -2,6 +2,14 @@
 
 All notable changes to Data Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `why_it_moved.py`: a quote that opened and never closed hid every row after it without a word. The run stops now and names the line.
+- Fixed: `why_it_moved.py`: a row with more cells than the header was read with its cells shifted. It is left out and counted now.
+- Fixed: `why_it_moved.py`: in a file of two or three weeks a day with 0 rows was called "No empty day". It is named now, with CANNOT TELL, unless that weekday is always empty.
+- Fixed: `sql_guard.py`: a write passed as read-only after a comment that ends with a bare carriage return, after a Postgres text such as `$a1$`, after a name that ends in `$$` and after a MySQL note that holds `*/ /*`.
+- Fixed: `sql_guard.py`: `exec` at the start of a line passed when no semicolon stood before it. SQL Server runs it. It is refused now.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

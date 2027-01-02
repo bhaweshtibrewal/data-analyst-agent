@@ -115,3 +115,28 @@ def test_a_byte_order_mark_is_ignored_and_an_empty_file_is_not_read_only():
     for empty in (b"", b"-- only a note\n", b" ;\n"):
         code, out = cli(empty)
         assert code == 2 and "read-only" not in out, out
+
+
+# --- writes that passed as read-only, found on 2 Jan 2027 ---------------------------------------------------
+def test_a_lone_carriage_return_ends_a_comment_in_postgres():
+    assert g.check("select 1; -- note\rdelete from t;\r")
+    assert g.check("select 1; -- note\r\nselect 2;\r\n") == []
+
+
+def test_dollar_quotes_with_a_digit_and_names_with_dollars():
+    assert any("'delete'" in p for p in g.check("select $a1$ it's $a1$; delete from t; -- '"))
+    assert any("'delete'" in p for p in g.check("select a$$ from t; delete from t; select b$$ from t"))
+    for good in ("select $a1$ don't drop $a1$", "select $$don't drop$$", "select $tag$ update $tag$ as x, $1"):
+        assert g.check(good) == [], good
+
+
+def test_a_hash_note_that_closes_and_opens_a_comment():
+    assert g.check("select 1 # */ /*\n; delete from t; -- */")
+    assert g.check("select 1 # a /* note */\n") == []
+
+
+def test_exec_on_its_own_line_without_a_semicolon():
+    assert g.check("select 1\nexec sp_cleanup\n") == ["line 2: 'exec' is not allowed in a read-only query"]
+    assert g.check("select 1\n  EXECUTE ('x')\n")
+    for good in ("select\n  exec as x,\n  execute\nfrom t", "select 1 from t where\n exec is null", "select a\nfrom t order by\nexec desc"):
+        assert g.check(good) == [], good

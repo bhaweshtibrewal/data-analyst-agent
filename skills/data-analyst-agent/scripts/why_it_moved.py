@@ -59,14 +59,27 @@ def table(path):
     lines = [x for x in text.splitlines() if x.strip()]
     if not lines:
         fail(f"{path} is empty")
-    rows = [r for r in csv.reader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=lines[0].count)) if any(c.strip() for c in r)]
+    end, rows, at = "end-of-the-file", [], 1  # one more line: when it does not come back alone, an open quote took the rows before it
+    reader = csv.reader(io.StringIO(f"{text}\n{end}", newline=""), delimiter=max(",;\t", key=lines[0].count))
+    try:
+        for r in reader:
+            if any(c.strip() for c in r):
+                rows.append(r)
+                last, at = at, reader.line_num + 1
+            else:
+                at = reader.line_num + 1
+    except csv.Error as err:
+        fail(f"{path} cannot be read from line {at} on: {err}. Is a quote never closed there?")
+    if rows.pop() != [end]:
+        fail(f"a quote that opens in the row at line {last} of {path} is never closed, so the rows after it would be lost")
     head = [norm(c) for c in rows[0]]
     double = sorted({h for h in head if h and head.count(h) > 1})
     if double:
         fail(f"{path} has the column {double[0]!r} twice")
     if len(rows) < 2:
         fail(f"{path} has a header but no rows, so nothing was checked")
-    return head, [dict(zip(head, [c.strip() for c in r] + [""] * len(head))) for r in rows[1:]]
+    fits = [r for r in rows[1:] if not any(c.strip() for c in r[len(head):])]
+    return head, [dict(zip(head, [c.strip() for c in r] + [""] * len(head))) for r in fits], len(rows) - 1 - len(fits)
 
 
 def order_of(values):
@@ -159,7 +172,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.days < 1 or (a.within is not None and a.within < 0):
         fail("--days must be 1 or more and --within 0 or more")
-    head, rows = table(a.export)
+    head, rows, wide = table(a.export)
     asked = [norm(c) for c in (a.by or "").split(",") if c.strip()]
     for c in [a.date, a.done, a.id, *asked]:
         if c and norm(c) not in head:
@@ -167,6 +180,8 @@ def main(argv=None):
     dcol, done, idc = norm(a.date), norm(a.done) if a.done else None, norm(a.id) if a.id else None
     order = a.dates or order_of([r[dcol] for r in rows] + ([r[done] for r in rows] if done else []))
     odd, notes = [], []
+    if wide:
+        odd.append(f"{wide} rows have more cells than the header: a comma inside a text with no quotes? Left out")
     if a.exclude:
         if not idc:
             fail("--exclude needs --id, the column with the ids")
@@ -247,15 +262,21 @@ def main(argv=None):
     by_day = {}
     for r in good:
         by_day[r["_day"]] = by_day.get(r["_day"], 0) + 1
-    holes = []
+    holes, unsure = [], []
     for k in range((end - cut(1)[0]).days + 1):
         d = cut(1)[0] + dt.timedelta(days=k)
         same = [by_day.get(d - dt.timedelta(days=7 * j), 0) for j in (-4, -3, -2, -1, 1, 2, 3, 4) if start <= d - dt.timedelta(days=7 * j) <= min(end, last)]
         if len(same) >= 3 and by_day.get(d, 0) == 0 and statistics.median(same) >= 4:
             holes.append(f"{d:%a} {d}: 0 rows, usually about {statistics.median(same):.0f} on that weekday")
-    if holes or odd:
+        elif len(same) < 3 and by_day.get(d, 0) == 0 and len(now) + len(old) >= 8 * a.days and (max(same) if same else 1):
+            unsure.append(f"{d:%a} {d}: 0 rows. The file is too short to say what is usual on that weekday")
+    if unsure and not holes and not odd:
+        print("\n1. IS THE DATA WHOLE? CANNOT TELL. Look at this first:")
+        for x in unsure:
+            print(f"  {x}")
+    elif holes or odd:
         print("\n1. IS THE DATA WHOLE? No. Look at this before you believe any number below:")
-        for x in holes + odd:
+        for x in holes + unsure + odd:
             print(f"  {x}")
     else:
         print("\n1. IS THE DATA WHOLE? No empty day, no odd row found.")
@@ -313,7 +334,7 @@ def main(argv=None):
                 print("  READ: no single group carries it. Look for something that hit everybody: a release, a price, an outage, the tracking itself.")
     elif not done:
         print("\nAdd --done with the column that says it worked, to compare the rate and to see where it moved.")
-    return 1 if holes or odd else 0
+    return 1 if holes or unsure or odd else 0
 
 
 if __name__ == "__main__":
